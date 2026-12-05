@@ -3,33 +3,35 @@ import java.util.HashSet;
 
 class Solution {
     public long maximumSubarraySum(int[] nums, int k) {
-        HashSet<Integer> set = new HashSet<>();
-        int left = 0;
+
+        int i = 0;
+        int j = 0;
         long sum = 0;
-        long res = 0;
+        long maxSum = 0;
 
-        for (int right = 0; right < nums.length; right++) {
+        HashSet<Integer> set = new HashSet<>();
 
-            while (set.contains(nums[right])) {
-                set.remove(nums[left]);
-                sum -= nums[left];
-                left++;
+        while (j < nums.length) {
+
+            while (set.contains(nums[j])) {
+                set.remove(nums[i]);
+                sum -= nums[i];
+                i++;
             }
 
-            set.add(nums[right]);
-            sum += nums[right];
+            set.add(nums[j]);
+            sum += nums[j];
+            j++;
 
-            if (right - left + 1 > k) {
-                set.remove(nums[left]);
-                sum -= nums[left];
-                left++;
-            }
+            if (j - i == k) {
+                maxSum = Math.max(maxSum, sum);
 
-            if (right - left + 1 == k) {
-                res = Math.max(res, sum);
+                set.remove(nums[i]);
+                sum -= nums[i];
+                i++;
             }
         }
 
-        return res;
+        return maxSum;
     }
 }
